@@ -13,14 +13,8 @@
 
 <form action="cnx.php" method="POST">
 
-    <label for="nom">Nom complet</label>
-    <input
-        type="text"
-        id="nom"
-        name="nom"
-        placeholder="Entrez votre nom"
-        required
-    >
+ <p><?= htmlspecialchars($erreur ?? '') ?></p>
+   
 
     <label for="email">Email</label>
     <input
@@ -42,7 +36,10 @@
     >
 
     <button type="submit">log in</button>
-
+  
+<?php foreach ($erreurs ?? [] as $e): ?>
+    <p><?= htmlspecialchars($e) ?></p>
+<?php endforeach; ?>
 </form>
 </body>
 </html>

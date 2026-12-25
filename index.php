@@ -42,7 +42,11 @@
     >
 
     <button type="submit">Créer un compte</button>
+<?php foreach ($erreurs ?? [] as $e): ?>
 
+    <p><?= htmlspecialchars($e) ?></p>
+    
+<?php endforeach; ?>
 </form>
 </body>
 </html>

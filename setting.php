@@ -19,7 +19,7 @@ try {
         PDO::ERRMODE_EXCEPTION
     );
 
-    echo "Connexion réussie";
+    
 
 } catch (PDOException $e) {
 
