@@ -32,10 +32,10 @@ create table transactions (
     foreign key (category_id) references categories(id)
 );
 
-INSERT INTO users (full_name, email, password_hash)
+INSERT INTO users (full_name, email, password)
 VALUES
-('Wadie El Yatime', 'wadie@gmail.com', 'hash_test_123'),
-('Ahmed Ali', 'ahmed@gmail.com', 'hash_test_456');
+('Wadie El Yatime', 'wadie@gmail.com', '12345689'),
+('Ahmed Ali', 'ahmed@gmail.com', '45678912');
 
 INSERT INTO categories (user_id, name, type)
 VALUES
@@ -73,5 +73,3 @@ select * from categories;
 select * from transactions ;
 
 
-alter table categories 
-add column 

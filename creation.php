@@ -1,0 +1,45 @@
+<?php
+require __DIR__ . '/setting.php';
+
+$erreurs = [];
+
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+$nom = trim($_POST['nom'] ?? '');
+
+$email = trim($_POST['email'] ?? '');
+
+$mdp = $_POST['mot_de_passe'] ?? '';
+
+if ($nom === '') $erreurs[] = 'Le nom est obligatoire.';
+
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $erreurs[] = 'Email invalide.';
+
+if (strlen($mdp) < 8) $erreurs[] = '8 caractères minimum.';
+
+if (!$erreurs) {
+
+$verif = $pdo->prepare('SELECT id FROM membres WHERE email = :email');
+
+$verif->execute([':email' => $email]);
+
+if ($verif->fetch()) {
+
+$erreurs[] = 'Cet email est déjà utilisé.';
+
+} else {
+$pdo->prepare('INSERT INTO membres (name, email, password)
+
+VALUES (:nom, :email, :mdp)')
+
+->execute([':nom' => $nom, ':email' => $email
+,
+':mdp' => password_hash($mdp, PASSWORD_DEFAULT)])
+;
+header('Location: index.php?inscrit=1')
+;
+exit;
+}
+}
+}
